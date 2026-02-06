@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ❤️ AMINATOU CHARIFA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffd1dc, #ff6f91);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      width: 95%;
+      max-width: 520px;
+      padding: 40px 28px 40px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.32);
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1.6s ease;
+    }
+    .photo-slider {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 20px;
+    }
+    .photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #ff6f91;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+    }
+    .photo.active { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    h1 { color: #ff1f6f; font-size: 2.5rem; margin-bottom: 8px; letter-spacing: 0.5px; text-shadow: 0 4px 10px rgba(255,0,100,0.4); }
+    h2 { font-size: 1.25rem; color: #666; margin-bottom: 20px; }
+    p { font-size: 1.1rem; color: #555; line-height: 1.8; margin-bottom: 24px; }
+    button {
+      background: linear-gradient(135deg, #ff1f6f, #ff8fb1);
+      border: none;
+      padding: 15px 32px;
+      color: #fff;
+      font-size: 1.1rem;
+      border-radius: 35px;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.35);
+      margin: 10px;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 22px 40px rgba(0,0,0,0.42); }
+    .hidden { display: none; }
+    .heart, .petal { position: absolute; z-index: 1; }
+  </style>
+</head>
+<body>  <div class="card" id="startCard">
+    <h1>Happy Birthday, ❤️ AMINATOU CHARIFA ❤️</h1>
+    <h2>Do you want to see your special gift?</h2>
+    <button onclick="showGift(true)">Yes 🌹</button>
+    <button onclick="showGift(false)">No ❌</button>
+  </div>  <div class="card hidden" id="giftCard">
+    <div class="photo-slider">
+      <img src="photo1.jpg" class="photo active" alt="Her Photo 1">
+      <img src="photo2.jpg" class="photo" alt="Her Photo 2">
+      <img src="photo3.jpg" class="photo" alt="Her Photo 3">
+    </div>
+    <h1>For You, My Love ❤️</h1>
+    <h2>A message from my heart</h2>
+    <p>
+      Today, I want you to feel how special you are. Your smile brings peace to my heart, your kindness touches my soul, and your presence makes the world brighter. <br><br>
+      May your life be filled with joy, love, and dreams coming true. Remember, you are deeply cherished and truly loved for exactly who you are. <br><br>
+      This year, may your steps be guided with happiness and endless reasons to smile. 🌹
+    </p>
+    <div class="signature">— With love, Isa The King</div>
+  </div>  <div class="card hidden" id="noCard">
+    <h1>Oh 😢</h1>
+    <h2>It seems you don't want your gift</h2>
+    <p>
+      My heart feels a little broken 💔 but I understand. <br>
+      Even if you don't open it now, remember that you are deeply loved and always cherished. <br>
+      Someday, I hope you'll accept the love I have for you. 😔
+    </p>
+  </div>  <script>
+    function showGift(answer) {
+      document.getElementById('startCard').classList.add('hidden');
+      if(answer){
+        document.getElementById('giftCard').classList.remove('hidden');
+      } else {
+        document.getElementById('noCard').classList.remove('hidden');
+      }
+    }
+
+    // Photo slider animation
+    const photos = document.querySelectorAll('.photo');
+    let currentPhoto = 0;
+    setInterval(() => {
+      photos[currentPhoto].classList.remove('active');
+      currentPhoto = (currentPhoto + 1) % photos.length;
+      photos[currentPhoto].classList.add('active');
+    }, 3500);
+
+    // Floating hearts
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.width = '16px';
+      heart.style.height = '16px';
+      heart.style.background = '#ff1f6f';
+      heart.style.transform = 'rotate(45deg)';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animation = `float ${6 + Math.random()*5}s ease-in infinite`; 
+      document.body.appendChild(heart);
+    }
+
+    // Rose petals
+    for (let i = 0; i < 35; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.width = '20px';
+      petal.style.height = '30px';
+      petal.style.background = 'radial-gradient(circle at 30% 30%, #ffd1dc, #ff5f8f)';
+      petal.style.borderRadius = '60% 60% 60% 60% / 70% 70% 40% 40%';
+      petal.style.top = '-10%';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animation = `petalFall ${8 + Math.random()*6}s linear ${Math.random()*5}s infinite`;
+      document.body.appendChild(petal);
+    }
+  </script></body>
+</html>
